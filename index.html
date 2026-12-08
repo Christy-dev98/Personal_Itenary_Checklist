@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cozy Christmas Sunday</title>
+
 <style>
 :root{--pine:#244b3c;--green:#356b53;--berry:#9e4650;--gold:#c69a52;--cream:#fffaf1;--ink:#29352f;--muted:#718078;--line:#e9e2d5}
 *{box-sizing:border-box}body{margin:0;padding:24px 14px 45px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(145deg,#eaf0e7,#fdfbf6 55%,#f5eee3)}
@@ -18,17 +19,92 @@ h2{font:600 24px Georgia,serif;color:var(--pine);margin:0 0 14px}.progress-top,.
 
 .tabs{display:flex;gap:8px;margin:0 0 15px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:#fff;padding:10px 16px;border-radius:999px;color:var(--pine);font-weight:700;cursor:pointer}.tab.active{background:var(--pine);color:#fff;border-color:var(--pine)}
 .schedule-list{display:grid;gap:9px}.schedule-item{display:grid;grid-template-columns:145px 1fr auto;gap:12px;align-items:start;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff}.schedule-item .time{font-weight:750;color:var(--berry);font-size:14px}.schedule-item .activity{font-weight:650}.schedule-item .detail{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
-.icon-btn{border:0;background:#fff1f0;color:#a34c50;border-radius:9px;width:32px;height:32px;font-size:20px;cursor:pointer}.history-actions{display:flex;gap:6px;flex-wrap:wrap}.small-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--pine);font-weight:650;font-size:12px}.small-btn.danger{color:#a34c50}.small-btn.restore-btn{background:#e8f2eb;border-color:#b9d2c0;color:#174b35;font-weight:750}
+.icon-btn{border:0;background:#fff1f0;color:#a34c50;border-radius:9px;width:32px;height:32px;font-size:20px;cursor:pointer}.history-actions{display:flex;gap:6px;flex-wrap:wrap}.small-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;cursor:pointer;color:var(--pine);font-weight:650;font-size:12px}.small-btn.danger{color:#b8323b;border-color:#e7b9bc;background:#fff7f7}.small-btn.danger svg{width:16px;height:16px;display:block;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}.small-btn.restore-btn{background:#e8f2eb;border-color:#b9d2c0;color:#174b35;font-weight:750}
 .add-event{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:16px;padding:15px;background:#f7f4ec;border-radius:13px}.add-event input{width:100%}.add-event .full{grid-column:1/-1}.add-event button{min-height:42px}.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;background:#fff}.view-hidden{display:none!important}
 @media(max-width:580px){.schedule-item{grid-template-columns:1fr auto;gap:6px}.schedule-item .time,.schedule-item .event-copy{grid-column:1}.schedule-item .icon-btn{grid-column:2;grid-row:1}.add-event{grid-template-columns:1fr}.add-event .full{grid-column:auto}}
 
 .save-edit{background: darkseagreen;color: white;}
 .cancel-edit{background: darkorange;color: white;}
-.history-editor{display:grid;grid-template-columns:814px;gap:8px;margin-top:10px}
+.history-editor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:10px;min-width:0}
 .history-editor input,.check-editor input,.heading-editor input{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:#202b25;color-scheme:light}
 .history-editor .wide{grid-column:1/-1}
 @media(max-width:580px){.history-editor{grid-template-columns:1fr}.history-editor .wide{grid-column:auto}}
 .check-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 13px}.check-row-actions{display:flex;gap:6px;align-items:center}.check-row-actions .small-btn{white-space:nowrap}.check-editor{display:grid;grid-template-columns:1fr;gap:8px;width:100%}.heading-tools{display:flex;gap:6px;align-items:center}.heading-editor{display:flex;gap:7px;align-items:center;flex:1;min-width:0}.heading-editor input{max-width:360px}.check-history-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}.check-history-copy{min-width:0;flex:1;color:#202b25}.checklist-history{display:grid;gap:8px}@media(max-width:580px){.check-history-row{align-items:flex-start;flex-direction:column}.heading-editor{flex-wrap:wrap}.heading-editor input{max-width:100%}}
+
+/* Responsive refinements */
+html { -webkit-text-size-adjust: 100%; }
+img, svg { max-width: 100%; }
+button, input { font: inherit; }
+button { touch-action: manipulation; }
+.panel, .schedule-item, .task, .check-history-row { min-width: 0; }
+.schedule-item > *, .task > *, .check-history-row > * { min-width: 0; }
+.event-copy { overflow-wrap: anywhere; }
+.activity, .detail, .check-history-copy, .task label { overflow-wrap: anywhere; }
+.add-event input, .history-editor input, .check-editor input, .heading-editor input,
+.addrow input { width: 100%; min-width: 0; }
+.history-editor .wide { grid-column: 1 / -1; }
+.check-editor { min-width: 0; }
+.check-row-actions, .history-actions { flex-shrink: 0; }
+.icon-btn, .small-btn, .tab, button.add, .reset { min-height: 40px; }
+.task input { flex: 0 0 19px; }
+.task label { min-width: 0; }
+@media (max-width: 600px) {
+  body { padding: 10px 8px 26px; }
+  .wrap { width: 100%; }
+  header { padding: 22px 17px; border-radius: 17px; }
+  h1 { font-size: clamp(30px, 9vw, 42px); }
+  header p { font-size: 14px; }
+  .quote { font-size: 16px; margin: 16px 8px; }
+  .panel { padding: 13px; margin: 11px 0; border-radius: 14px; }
+  h2 { font-size: 21px; }
+  .head { align-items: flex-start; }
+  .head .count { text-align: right; }
+  .tabs, .check-tabs { gap: 6px; }
+  .tab { padding: 9px 12px; font-size: 13px; }
+  .schedule-item {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 8px;
+    padding: 11px;
+  }
+  .schedule-item .time { grid-column: 1; font-size: 13px; }
+  .schedule-item .event-copy { grid-column: 1; grid-row: 2; }
+  .schedule-item > .history-actions { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .history-actions { gap: 5px; }
+  .small-btn { padding: 7px 9px; }
+  .icon-btn { width: 38px; height: 38px; }
+  .add-event { grid-template-columns: minmax(0, 1fr); padding: 11px; gap: 8px; }
+  .add-event .full { grid-column: 1; }
+  .add-event input { min-height: 43px; }
+  .add-event button { width: 100%; }
+  .task { gap: 8px; padding: 10px 8px; }
+  .task label { font-size: 14px; }
+  .check-row-actions { gap: 4px; }
+  .check-row-actions .small-btn { padding: 6px 7px; min-width: 34px; }
+  .addrow { align-items: stretch; }
+  .addrow input { min-height: 42px; }
+  .addrow button.add { padding: 0 12px; white-space: nowrap; }
+  .reset { max-width: 100%; }
+  .history-editor { grid-template-columns: minmax(0, 1fr); }
+  .history-editor .wide { grid-column: 1; }
+  .heading-editor { min-width: 0; }
+  .heading-editor h2 { overflow-wrap: anywhere; }
+  .heading-editor input { max-width: 100%; }
+  .check-history-row { gap: 8px; }
+  .check-history-row .history-actions { width: 100%; }
+  .tip { padding: 12px; font-size: 13px; }
+}
+@media (max-width: 380px) {
+  header { padding: 19px 14px; }
+  .date { font-size: 12px; }
+  .panel { padding: 11px; }
+  .progress-top { font-size: 14px; }
+  .tab { padding: 8px 10px; font-size: 12px; }
+  .addrow { flex-direction: column; }
+  .addrow button.add { min-height: 42px; }
+  .task { align-items: flex-start; }
+  .task input { margin-top: 2px; }
+}
+
 </style></head>
 <body><main class="wrap">
 <header><div class="eyebrow">A little Christmas magic at home</div><h1>Our Cozy<br>Christmas Sunday 🎄</h1><p>A happy, unhurried day for cleaning, laundry, decorating, good food and sister time. Going out is optional — enjoying the day is the plan.</p><span class="date">Sunday · 20 December 2026</span></header>
@@ -48,7 +124,7 @@ h2{font:600 24px Georgia,serif;color:var(--pine);margin:0 0 14px}.progress-top,.
 </div></div>
 <div id="historyView" class="view-hidden"><p class="muted">Removed itinerary items are saved here. Edit, restore to the current itinerary, or permanently delete them.</p><div class="schedule-list" id="historyList"></div></div>
 </section>
-<section class="panel" id="checklistPanel"><div class="head"><div class="heading-editor" id="checkHeadingWrap"><h2 id="checkHeading">🧺 Sunday checklist</h2><button class="small-btn" id="editHeadingButton" type="button">Edit heading</button></div><span class="count" id="homeCount"></span></div><div class="check-tabs"><button class="tab active" id="checkCurrentTab" type="button">Current checklist</button><button class="tab" id="checkHistoryTab" type="button">History <span id="checkHistoryBadge"></span></button></div><div id="checkCurrentView"><div class="tasks" id="home"></div><div class="addrow"><input id="homeInput" type="text" placeholder="Add another task..."><button class="add" id="addChecklistButton" type="button">＋ Add</button></div><button class="reset" id="resetButton" type="button">Reset completed checkboxes</button></div><div id="checkHistoryView" class="view-hidden"><p class="muted">Removed checklist items are kept here. You can edit them, restore them to your checklist, or delete them.</p><div class="checklist-history" id="checkHistoryList"></div></div></section>
+<section class="panel" id="checklistPanel"><div class="head"><div class="heading-editor" id="checkHeadingWrap"><h2 id="checkHeading">🧺 Sunday checklist</h2><button class="small-btn" id="editHeadingButton" type="button">✏️</button></div><span class="count" id="homeCount"></span></div><div class="check-tabs"><button class="tab active" id="checkCurrentTab" type="button">Current checklist</button><button class="tab" id="checkHistoryTab" type="button">History <span id="checkHistoryBadge"></span></button></div><div id="checkCurrentView"><div class="tasks" id="home"></div><div class="addrow"><input id="homeInput" type="text" placeholder="Add another task..."><button class="add" id="addChecklistButton" type="button">＋ Add</button></div><button class="reset" id="resetButton" type="button">Reset completed checkboxes</button></div><div id="checkHistoryView" class="view-hidden"><p class="muted">Removed checklist items are kept here. You can edit them, restore them to your checklist, or delete them.</p><div class="checklist-history" id="checkHistoryList"></div></div></section>
 <div class="tip"><b>Sunday reminder:</b> Don't rush to tick every box. If cleaning takes longer, shorten decorating or movie time. If you're tired, skip the outing. A lovely day at home counts just as much. ❤️</div>
 <div class="footer">Good food · Warm lights · Christmas joy · Sister time ♡</div>
 </main>
@@ -98,7 +174,7 @@ function renderSchedule(){
   }
   row.innerHTML=`<div class="time">${esc(item.time)}</div><div class="event-copy"><div class="activity">${esc(item.title)}</div>${item.note?`<div class="detail">${esc(item.note)}</div>`:""}</div>`;
   const actions=document.createElement('div');actions.className='history-actions';
-  const edit=document.createElement('button');edit.className='small-btn';edit.type='button';edit.textContent='Edit';edit.onclick=()=>{editingScheduleId=item.id;renderSchedule()};
+  const edit=document.createElement('button');edit.className='small-btn';edit.type='button';edit.textContent='✏️';edit.onclick=()=>{editingScheduleId=item.id;renderSchedule()};
   const x=document.createElement("button");x.className="icon-btn";x.type="button";x.textContent="×";x.title="Move to History";x.setAttribute("aria-label","Move to history");x.onclick=()=>archiveItem(item.id);
   actions.append(edit,x);row.append(actions);el.append(row);
  });
@@ -149,13 +225,13 @@ function renderHistory(){
   const actions=document.createElement("div");
   actions.className="history-actions";
   const edit=document.createElement("button");
-  edit.className="small-btn";edit.type="button";edit.textContent="Edit";
+  edit.className="small-btn";edit.type="button";edit.textContent="✏️";
   edit.addEventListener("click",()=>{editingHistoryId=item.id;renderHistory()});
   const restore=document.createElement("button");
-  restore.className="small-btn";restore.type="button";restore.textContent="Restore";
+  restore.className="small-btn";restore.type="button";restore.textContent="↩";
   restore.addEventListener("click",()=>restoreItem(item.id));
   const del=document.createElement("button");
-  del.className="small-btn danger";del.type="button";del.textContent="Delete";
+  del.className="small-btn danger";del.type="button";del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>';del.setAttribute("aria-label","Delete permanently");del.title="Delete permanently";
   del.addEventListener("click",()=>deleteHistory(item.id));
   actions.append(edit,restore,del);
   row.append(copy,actions);
@@ -191,7 +267,7 @@ function renderChecklist(){
   const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!item.done;cb.onchange=()=>{item.done=cb.checked;saveAll()};
   const label=document.createElement("label");label.textContent=item.text;
   const actions=document.createElement("div");actions.className="check-row-actions";
-  const edit=document.createElement("button");edit.className="small-btn";edit.type="button";edit.textContent="Edit";edit.onclick=()=>{item.editing=true;renderChecklist()};
+  const edit=document.createElement("button");edit.className="small-btn";edit.type="button";edit.textContent="✏️";edit.onclick=()=>{item.editing=true;renderChecklist()};
   const archive=document.createElement("button");archive.className="del";archive.type="button";archive.textContent="×";archive.title="Move to History";archive.onclick=()=>{state.homeHistory.unshift({...item,done:!!item.done});state.home.splice(i,1);saveAll()};
   actions.append(edit,archive);row.append(cb,label,actions);el.append(row);
  });
@@ -210,9 +286,9 @@ function renderChecklist(){
    save.onclick=()=>{const v=input.value.trim();if(!v){input.focus();return}item.text=v;delete item.editing;saveAll()};cancel.onclick=()=>{delete item.editing;renderChecklist()};input.addEventListener("keydown",e=>{if(e.key==="Enter")save.click();if(e.key==="Escape")cancel.click()});actions.append(save,cancel);editor.append(input,actions);copy.append(editor);
   }else{copy.textContent=item.text+(item.done?" ✓":"")}
   const actions=document.createElement("div");actions.className="history-actions";
-  if(!item.editing){const edit=document.createElement("button");edit.className="small-btn";edit.type="button";edit.textContent="Edit";edit.onclick=()=>{item.editing=true;renderChecklist()};actions.append(edit)}
-  const restore=document.createElement("button");restore.className="small-btn restore-btn";restore.type="button";restore.textContent="↩ Restore to checklist";restore.setAttribute("aria-label","Restore checklist task");restore.onclick=()=>{const restored={...item};delete restored.editing;state.homeHistory.splice(i,1);state.home.push(restored);saveAll()};
-  const del=document.createElement("button");del.className="small-btn danger";del.type="button";del.textContent="Delete";del.onclick=()=>{state.homeHistory.splice(i,1);saveAll()};
+  if(!item.editing){const edit=document.createElement("button");edit.className="small-btn";edit.type="button";edit.textContent="✏️";edit.onclick=()=>{item.editing=true;renderChecklist()};actions.append(edit)}
+  const restore=document.createElement("button");restore.className="small-btn restore-btn";restore.type="button";restore.textContent="↩";restore.setAttribute("aria-label","Restore checklist task");restore.onclick=()=>{const restored={...item};delete restored.editing;state.homeHistory.splice(i,1);state.home.push(restored);saveAll()};
+  const del=document.createElement("button");del.className="small-btn danger";del.type="button";del.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"/></svg>';del.setAttribute("aria-label","Delete permanently");del.title="Delete permanently";del.onclick=()=>{state.homeHistory.splice(i,1);saveAll()};
   actions.append(restore,del);
   row.append(copy,actions);hist.append(row);
  });
@@ -225,7 +301,7 @@ document.getElementById("checkCurrentTab").onclick=()=>showChecklistView("curren
 function showChecklistView(view){const current=view==="current";document.getElementById("checkCurrentView").classList.toggle("view-hidden",!current);document.getElementById("checkHistoryView").classList.toggle("view-hidden",current);document.getElementById("checkCurrentTab").classList.toggle("active",current);document.getElementById("checkHistoryTab").classList.toggle("active",!current)}
 function editChecklistHeading(){
  const wrap=document.getElementById("checkHeadingWrap");wrap.innerHTML="";const input=document.createElement("input");input.type="text";input.value=state.homeHeading;input.setAttribute("aria-label","Edit checklist heading");const save=document.createElement("button");save.className="small-btn";save.type="button";save.textContent="Save";const cancel=document.createElement("button");cancel.className="small-btn";cancel.type="button";cancel.textContent="Cancel";
- const finish=()=>{wrap.innerHTML='<h2 id="checkHeading"></h2><button class="small-btn" id="editHeadingButton" type="button">Edit heading</button>';document.getElementById("editHeadingButton").onclick=editChecklistHeading;document.getElementById("checkHeading").textContent=state.homeHeading;document.getElementById("editHeadingButton").onclick=editChecklistHeading};
+ const finish=()=>{wrap.innerHTML='<h2 id="checkHeading"></h2><button class="small-btn" id="editHeadingButton" type="button">✏️</button>';document.getElementById("editHeadingButton").onclick=editChecklistHeading;document.getElementById("checkHeading").textContent=state.homeHeading;document.getElementById("editHeadingButton").onclick=editChecklistHeading};
  save.onclick=()=>{const v=input.value.trim();if(!v){input.focus();return}state.homeHeading=v;finish();saveAll()};cancel.onclick=()=>{finish();renderChecklist()};wrap.append(input,save,cancel);input.focus();
 }
 document.getElementById("editHeadingButton").onclick=editChecklistHeading;
