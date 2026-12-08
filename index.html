@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cozy Christmas Sunday</title>
-
+<link rel="icon" type="image/x-icon" href="favicon.ico">
 <style>
 :root{--pine:#244b3c;--green:#356b53;--berry:#9e4650;--gold:#c69a52;--cream:#fffaf1;--ink:#29352f;--muted:#718078;--line:#e9e2d5}
 *{box-sizing:border-box}body{margin:0;padding:24px 14px 45px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background-color:#fff8f3;background-image:linear-gradient(90deg,rgba(190,28,45,.25) 50%,transparent 50%),linear-gradient(rgba(190,28,45,.25) 50%,transparent 50%);background-size:56px 56px;background-attachment:fixed}
@@ -154,8 +155,11 @@ input:focus{outline:2px solid #96394630;border-color:#963946}
 </section>
 <section class="panel" id="checklistPanel"><div class="head"><div class="heading-editor" id="checkHeadingWrap"><h2 id="checkHeading">🧺 Sunday checklist</h2><button class="small-btn" id="editHeadingButton" type="button">✏️</button></div><span class="count" id="homeCount"></span></div><div class="check-tabs"><button class="tab active" id="checkCurrentTab" type="button">Current checklist</button><button class="tab" id="checkHistoryTab" type="button">History <span id="checkHistoryBadge"></span></button></div><div id="checkCurrentView"><div class="tasks" id="home"></div><div class="addrow"><input id="homeInput" type="text" placeholder="Add another task..."><button class="add" id="addChecklistButton" type="button">＋ Add</button></div><button class="reset" id="resetButton" type="button">Reset completed checkboxes</button></div><div id="checkHistoryView" class="view-hidden"><p class="muted">Removed checklist items are kept here. You can edit them, restore them to your checklist, or delete them.</p><div class="checklist-history" id="checkHistoryList"></div></div></section>
 <div class="tip"><b>Sunday reminder:</b> Don't rush to tick every box. If cleaning takes longer, shorten decorating or movie time. If you're tired, skip the outing. A lovely day at home counts just as much. ❤️</div>
-<div class="footer">From: TaeKookProductions · with blessings of Sister, <strong>Tae papa</strong> and <strong> Kook mumma </strong>. ♡</div>
-</main>
+<div class="footer">
+  A little day, a lot of love ♡
+  <br>Made with love by <strong>TaeKookProductions</strong>
+  <br>With blessings from Sister, <strong>Tae papa</strong> &amp; <strong>Kook mumma</strong>.
+</div>
 <script>
 const defaultSchedule=[
 {time:"8:30–9:00 AM",title:"Wake up & freshen up",note:"Tea or coffee, a gentle start."},
